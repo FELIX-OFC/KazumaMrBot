@@ -22,6 +22,10 @@ async function startBot() {
     pollIntervalMs: config.session.pollInterval
   });
 
+  client.on('log', ({ level, msg }) => {
+    console.log(`[NET:${level}] ${msg}`);
+  });
+
   client.on('ready', () => {
     console.log(`✅ ${config.botName} conectado y listo.`);
   });
@@ -38,7 +42,11 @@ async function startBot() {
     await handleMessage(client, message, config);
   });
 
-  await client.connect();
+  try {
+    await client.connect();
+  } catch (err) {
+    console.error('[CONNECT FAILED]', err.message);
+  }
 }
 
 startBot().catch(err => {
