@@ -46,6 +46,7 @@ export async function loadCommands() {
 
 export async function handleMessage(client, message, config) {
   try {
+    console.log(`[HANDLER] entrando: body="${message?.body}" sender="${message?.sender}"`);
     if (!message || !message.body) return;
     if (!message.sender) return;
 
@@ -56,6 +57,8 @@ export async function handleMessage(client, message, config) {
     const args = body.slice(prefix.length).trim().split(/ +/);
     const commandName = args.shift().toLowerCase();
     if (!commandName) return;
+
+    console.log(`[HANDLER] commandName="${commandName}" args=${JSON.stringify(args)}`);
 
     const cmd = commands.get(commandName);
     if (!cmd) {
@@ -73,6 +76,7 @@ export async function handleMessage(client, message, config) {
       return;
     }
 
+    console.log(`[HANDLER] ejecutando cmd.run para ${commandName}`);
     await cmd.run(client, message, args, prefix, commandName, args.join(' '));
   } catch (err) {
     console.error('[ERROR HANDLER]', err);
